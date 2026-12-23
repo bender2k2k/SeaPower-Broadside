@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Broadside</AssemblyName>
+    <RootNamespace>Broadside</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+  <!-- Listed one by one: the order of the files is part of a reproducible build. -->
+  <ItemGroup>
+    <Compile Include="Boarding.cs" />
+    <Compile Include="Colours.cs" />
+    <Compile Include="Fireship.cs" />
+    <Compile Include="FireshipCalc.cs" />
+    <Compile Include="Gunnery.cs" />
+    <Compile Include="Line.cs" />
+    <Compile Include="Magazine.cs" />
+    <Compile Include="Merchant.cs" />
+    <Compile Include="Mortar.cs" />
+    <Compile Include="Patches.cs" />
+    <Compile Include="Penetration.cs" />
+    <Compile Include="Plugin.cs" />
+    <Compile Include="PrizeCourt.cs" />
+    <Compile Include="Spyglass.cs" />
+    <Compile Include="Surrender.cs" />
+    <Compile Include="Tactics.cs" />
+    <Compile Include="Ui.cs" />
+    <Compile Include="Weapons.cs" />
+  </ItemGroup>
+</Project>
