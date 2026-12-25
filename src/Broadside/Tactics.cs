@@ -69,6 +69,7 @@ namespace Broadside
                 // an unarmed sailing ship: a merchantman (runs, strikes); anything else unarmed is left alone
                 bool sails = false; try { sails = SailLink.IsSailing(v); } catch { }
                 if (!sails) { if (GameTime.missionElapsedTime > 20.0) plain = true; return null; }
+                if (SailLink.IsGalley(v)) { plain = true; return null; }      // she fights with her ram and her marines
                 s.Merchant = true; Plugin.Log($"merchant ship: {s.Name}"); return s;
             }
             if (!SailLink.IsSailing(v)) return null;      // Sail may not have taken her over yet: look again later

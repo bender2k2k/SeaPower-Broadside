@@ -123,6 +123,13 @@ namespace Broadside
             try { var t = sh.GetType(); t.GetField("CrewExempt")?.SetValue(sh, on); t.GetField("ForceFlank")?.SetValue(sh, on); } catch { }
         }
         public static bool IsSailing(ObjectBase o) => Of(o) != null;
+        static PropertyInfo _galley;
+        /// <summary>A galley of Classical Trireme under Sailing 0.5.12: she has no guns, but she is no merchantman.</summary>
+        public static bool IsGalley(ObjectBase o)
+        {
+            var s = Of(o); if (s == null) return false;
+            try { _galley ??= s.GetType().GetProperty("IsGalley", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic); return _galley != null && (bool)_galley.GetValue(s); } catch { return false; }
+        }
         /// <summary>Within range of the enemy: studding sails in (Sail 0.5+; ignored by older versions).</summary>
         static PropertyInfo _anch; static MethodInfo _setSpring;
         /// <summary>Riding to an anchor (Sail 0.5+).</summary>

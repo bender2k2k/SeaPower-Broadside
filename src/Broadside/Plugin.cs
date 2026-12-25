@@ -20,7 +20,7 @@ namespace Broadside
     {
         public const string Guid = "com.silvio.seapower.broadside";
         public const string Name = "Broadside";
-        public const string Version = "0.5.7";
+        public const string Version = "0.5.8";
         internal static ManualLogSource L;
         internal static Harmony H;
         internal static ConfigEntry<float> BattleRangeM, ApproachRangeM, AiSearchNm, DoubleShotM, ChainShotM, ChainRigFactor, ChainChance, FireChance, StrikeThreshold, MagazineFireMinutes, MagazineChance, GrapeMen, GrapeShotM, GrapeChance, SternRakeFactor, BowRakeFactor, RakeArcDeg, RangeEstimateError, LayErrorDeg, TrainErrorDeg, VolleyGapS, MuzzleVelocityFactor, ReachFactor,

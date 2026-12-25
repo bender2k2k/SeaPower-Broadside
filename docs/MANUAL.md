@@ -2,7 +2,7 @@
 
 Source code: https://github.com/bender2k2k/SeaPower-Broadside
 
-**Version 0.5.7** · a BepInEx plugin for Sea Power · needs **Anchor Chain** and **Sailing** · works with **Boarding Parties**
+**Version 0.5.8** · a BepInEx plugin for Sea Power · needs **Anchor Chain** and **Sailing** · works with **Boarding Parties**
 
 Sea Power's AI was written for missiles and turrets. It points the bow at the enemy and fires. A ship of 1805 has
 almost no guns that fire ahead. Her guns are in two long batteries, one on each beam, and she must turn her side to the
@@ -380,6 +380,7 @@ Ships without beam batteries are not touched.
 2. Subscribe to a ship mod that uses it, such as **Hearts of Oak**. **Boarding Parties** is optional.
 
 ## 5. Version history
+- **0.5.8** the triremes of Classical Trireme, which now sail with Sailing, are not taken for merchantmen.
 - **0.5.7**
   - Close action, gun by gun: inside 150 m each gun is trained on the part of the enemy's hull that lies in front of it, within its arc; a gun with nothing in front of it holds its fire. Before, the whole battery looked for the enemy's centre, and two ships side by side at pistol shot could stay silent.
   - Within 150 m a ship edges away gently, with her guns still bearing, instead of turning her stern.
