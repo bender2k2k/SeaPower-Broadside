@@ -25,6 +25,14 @@ dotnet build src/Broadside/Broadside.csproj -c Release /p:GameDir="D:\SteamLibra
 
 The result is in `src/<project>/bin/Release/netstandard2.1/`. The build is deterministic: the same source, the same game and Anchor Chain versions and the same SDK give the same file. No game, BepInEx or Anchor Chain files are included here; they are read from your own installation.
 
+## Published builds
+
+The DLL on the Workshop is the one this source gives. Its SHA-256:
+
+| Version | File | SHA-256 |
+|---|---|---|
+| 0.5.6 | `Broadside.dll` | `97f7946e120f4682ae2517a21883054060e1de55b11408d2c2ab3dc00a6bc5df` |
+
 ## License
 
 [MIT](LICENSE). Sea Power is by Triassic Games and published by MicroProse; this is an unofficial mod.

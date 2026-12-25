@@ -1,5 +1,7 @@
 # Broadside — fighting under sail
 
+Source code: https://github.com/bender2k2k/SeaPower-Broadside
+
 **Version 0.5.2** · a BepInEx plugin for Sea Power · needs **Anchor Chain** and **Sailing** · works with **Boarding Parties**
 
 Sea Power's AI was written for missiles and turrets. It points the bow at the enemy and fires. A ship of 1805 has
