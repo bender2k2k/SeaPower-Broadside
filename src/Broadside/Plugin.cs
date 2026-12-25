@@ -20,7 +20,7 @@ namespace Broadside
     {
         public const string Guid = "com.silvio.seapower.broadside";
         public const string Name = "Broadside";
-        public const string Version = "0.5.6";
+        public const string Version = "0.5.7";
         internal static ManualLogSource L;
         internal static Harmony H;
         internal static ConfigEntry<float> BattleRangeM, ApproachRangeM, AiSearchNm, DoubleShotM, ChainShotM, ChainRigFactor, ChainChance, FireChance, StrikeThreshold, MagazineFireMinutes, MagazineChance, GrapeMen, GrapeShotM, GrapeChance, SternRakeFactor, BowRakeFactor, RakeArcDeg, RangeEstimateError, LayErrorDeg, TrainErrorDeg, VolleyGapS, MuzzleVelocityFactor, ReachFactor,
@@ -92,6 +92,7 @@ namespace Broadside
             Spyglass.Install(H);
             Gunnery.Install(H);
             Mortar.Install(H);
+            CloseAction.Install(H);
             PrizeCourt.Install(H);
             Fireship.Install(H);
             var go = new GameObject("Broadside_Runner"); DontDestroyOnLoad(go); go.hideFlags = HideFlags.HideAndDontSave;

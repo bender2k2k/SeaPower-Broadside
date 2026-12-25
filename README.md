@@ -3,7 +3,7 @@
 Fighting under sail: broadside gunnery, raking fire, line of battle, mortars, fireships and striking the colours in Sea Power.
 
 - **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3843060406
-- **Version:** 0.5.6
+- **Version:** 0.5.7
 - **Requires:** Anchor Chain, Sailing
 - **Manual:** [docs/MANUAL.md](docs/MANUAL.md)
 
@@ -31,6 +31,7 @@ The DLL on the Workshop is the one this source gives. Its SHA-256:
 
 | Version | File | SHA-256 |
 |---|---|---|
+| 0.5.7 | `Broadside.dll` | `b9c7a115beba7c7e1adf956fc1662109648a33c6c5fed4ed981c71994a8e04a5` |
 | 0.5.6 | `Broadside.dll` | `97f7946e120f4682ae2517a21883054060e1de55b11408d2c2ab3dc00a6bc5df` |
 
 ## License

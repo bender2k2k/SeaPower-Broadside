@@ -450,7 +450,7 @@ namespace Broadside
                 else _flipSince = -1;
                 // keep her abeam on the battery's side, turning in to close the range or away to open it
                 float corr = Mathf.Clamp((d - R) / R * 30f, -40f, 35f);
-                if (d < 0.4f * R) corr = -50f;
+                if (d < 0.4f * R) corr = d < 150f ? -20f : -50f;      // 0.5.7: side by side she edges away with her guns still bearing
                 crs = brg - Side * (90f - corr);
                 Phase = $"broadside {(Side > 0 ? "starboard" : "port")}";
             }

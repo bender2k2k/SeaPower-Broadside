@@ -364,6 +364,7 @@ namespace Broadside
                 var ap = _ap(__instance); if (ap == null) return;
                 string n = ap._ammunitionFileName ?? "";
                 if (!Seen.GetOrCreateValue(__instance).Add(hitObject)) return;
+                if (_launcher != null && _launcher(__instance) == hitObject) return;      // 0.5.7: her own grape, burst alongside, does not sweep her own decks
                 // the crew: grape sweeps the decks, round shot kills with splinters; along her length (raking) far more
                 float exp = Casualties(n);
                 float rk = RakeK(__instance, hitObject);

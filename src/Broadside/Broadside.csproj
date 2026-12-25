@@ -7,6 +7,7 @@
   <!-- Listed one by one: the order of the files is part of a reproducible build. -->
   <ItemGroup>
     <Compile Include="Boarding.cs" />
+    <Compile Include="CloseAction.cs" />
     <Compile Include="Colours.cs" />
     <Compile Include="Fireship.cs" />
     <Compile Include="FireshipCalc.cs" />
