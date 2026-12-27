@@ -2,7 +2,7 @@
 
 Source code: https://github.com/bender2k2k/SeaPower-Broadside
 
-**Version 0.5.8** · a BepInEx plugin for Sea Power · needs **Anchor Chain** and **Sailing** · works with **Boarding Parties**
+**Version 0.5.9** · a BepInEx plugin for Sea Power · needs a loader (**Keel**, or **Anchor Chain**) and **Sailing** · works with **Boarding Parties**
 
 Sea Power's AI was written for missiles and turrets. It points the bow at the enemy and fires. A ship of 1805 has
 almost no guns that fire ahead. Her guns are in two long batteries, one on each beam, and she must turn her side to the
@@ -375,11 +375,14 @@ Ships without beam batteries are not touched.
 ---
 
 ## 4. Installation
-1. Subscribe to **Anchor Chain**, **Sailing** and **Broadside**. In the Mods menu enable Broadside **below Anchor
+1. Subscribe to **Keel** (or **Anchor Chain**), **Sailing** and **Broadside**. In the Mods menu enable Broadside **below the loader
    Chain and Sailing**, then restart the game fully.
 2. Subscribe to a ship mod that uses it, such as **Hearts of Oak**. **Boarding Parties** is optional.
 
 ## 5. Version history
+- **0.5.9** allied squadrons of several nations keep their own flags. The prize colours, meant for ships taken in a Task
+  Force campaign, were also being hoisted in single missions: every ship of the player's side whose nation differed from
+  the flagship's changed flag a few seconds after the start.
 - **0.5.8** the triremes of Classical Trireme, which now sail with Sailing, are not taken for merchantmen.
 - **0.5.7**
   - Close action, gun by gun: inside 150 m each gun is trained on the part of the enemy's hull that lies in front of it, within its arc; a gun with nothing in front of it holds its fire. Before, the whole battery looked for the enemy's centre, and two ships side by side at pistol shot could stay silent.
