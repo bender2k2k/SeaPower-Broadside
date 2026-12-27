@@ -48,7 +48,14 @@ namespace Broadside
             }
             if (!Plugin.PrizeColours.Value || _dressAt < 0 || GameTime.missionElapsedTime < _dressAt) return;
             _dressAt = -1;
-            Dress(ptf);
+            if (InCampaign()) Dress(ptf);          // 0.5.9: never in a single mission, where allied squadrons sail under their own flags
+        }
+
+        /// <summary>Only a Task Force campaign keeps prizes from one mission to the next.</summary>
+        static bool InCampaign()
+        {
+            try { var m = AccessTools.Method(AccessTools.TypeByName("SeaPower.LinearCampaign"), "InstanceExists"); return m != null && (bool)m.Invoke(null, null); }
+            catch { return false; }
         }
 
         static bool Struck(ObjectBase u) => Runner.Ships.TryGetValue(u, out var s) && s.Struck;
@@ -67,7 +74,7 @@ namespace Broadside
             if (model == null) return;
             foreach (var u in ours)
             {
-                if (NationOf(u) == nation || Dressed.Contains(u)) continue;
+                if (NationOf(u) == nation || Dressed.Contains(u) || string.IsNullOrEmpty(u._campaignTag)) continue;
                 Dressed.Add(u); Colours.Hoist(u, model);
                 Plugin.Log($"prize court: {Names.Of(u)} ({NationOf(u)}) flies the colours of her owner ({nation})");
             }
