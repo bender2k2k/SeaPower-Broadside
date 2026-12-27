@@ -375,8 +375,8 @@ Ships without beam batteries are not touched.
 ---
 
 ## 4. Installation
-1. Subscribe to **Keel** (or **Anchor Chain**), **Sailing** and **Broadside**. In the Mods menu enable Broadside **below the loader
-   Chain and Sailing**, then restart the game fully.
+1. Subscribe to **Keel** (or **Anchor Chain**), **Sailing** and **Broadside**. In the Mods menu enable Broadside **below the
+   loader and Sailing**, then restart the game fully.
 2. Subscribe to a ship mod that uses it, such as **Hearts of Oak**. **Boarding Parties** is optional.
 
 ## 5. Version history
