@@ -7,11 +7,13 @@
   <!-- Listed one by one: the order of the files is part of a reproducible build. -->
   <ItemGroup>
     <Compile Include="Boarding.cs" />
+    <Compile Include="CaptainView.cs" />
     <Compile Include="CloseAction.cs" />
     <Compile Include="Colours.cs" />
     <Compile Include="Fireship.cs" />
     <Compile Include="FireshipCalc.cs" />
     <Compile Include="Gunnery.cs" />
+    <Compile Include="KeyWatch.cs" />
     <Compile Include="Line.cs" />
     <Compile Include="Magazine.cs" />
     <Compile Include="Merchant.cs" />

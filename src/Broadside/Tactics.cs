@@ -590,6 +590,7 @@ namespace Broadside
 
         void LateUpdate()
         {
+            try { KeyWatch.Tick(); } catch { }
             Colours.Tick();
             try { Fireship.Tick(); } catch (Exception e) { Plugin.Log("fireships: " + e.Message); }
             try

@@ -32,13 +32,15 @@ namespace Broadside
             catch (Exception e) { Plugin.Log("spyglass: " + e.Message); }
         }
 
+        internal static bool IsSpyglass(string id) => id != null && id.IndexOf("spyglass", StringComparison.OrdinalIgnoreCase) >= 0;
+
         static void PathPost(object __instance)
         {
             try
             {
                 var p = _profF?.GetValue(__instance);
                 string id = p != null ? _idP?.GetValue(p) as string : null;
-                _active = id != null && id.IndexOf("spyglass", StringComparison.OrdinalIgnoreCase) >= 0;
+                _active = id != null && IsSpyglass(id);
             }
             catch { _active = false; }
         }

@@ -2,7 +2,7 @@
 
 Source code: https://github.com/bender2k2k/SeaPower-Broadside
 
-**Version 0.5.9** · a BepInEx plugin for Sea Power · needs a loader (**Keel**, or **Anchor Chain**) and **Sailing** · works with **Boarding Parties**
+**Version 0.5.10** · a BepInEx plugin for Sea Power · needs a loader (**Keel**, or **Anchor Chain**) and **Sailing** · works with **Boarding Parties**
 
 Sea Power's AI was written for missiles and turrets. It points the bow at the enemy and fires. A ship of 1805 has
 almost no guns that fire ahead. Her guns are in two long batteries, one on each beam, and she must turn her side to the
@@ -157,9 +157,19 @@ A line is one of the game's formations, with the ships keeping station astern of
   | **Together** | Every ship turns at once to the leader's heading. The line becomes a line of bearing. |
   | **Formation** | The game's own station-keeping: each ship makes for her station, cutting corners. |
 
-### The telescope
-Optical views whose profile name contains `spyglass` show a round field with a brass rim instead of the modern
-binocular mask. This is the Z key on the Hearts of Oak ships.
+### The captain's view and the telescope (0.5.10)
+On a sailing ship the optical view key (**Z**) puts you on the quarterdeck, in the captain's place:
+- **First, his own eyes.** No mask, no instruments: the deck, the crew and the rigging around you, the sea beyond. Drag
+  with the left mouse button to look about, down at the deck as well. The view turns with the ship.
+- **Wheel up: the telescope**, 10x and then 20x: a round field with a brass rim. **Wheel down** goes back to his eyes.
+- **Z** again leaves the view.
+
+Only sailing ships have it, and only your own: there is no view, naked eye or telescope, from the deck of an enemy or a
+neutral under sail. A prize is yours from the moment she strikes. A modern ship in the same mission keeps her own binoculars. *Amerigo Vespucci* has the
+captain's view and then her binoculars; the triremes have the trierarch's eyes only.
+
+Settings, in the `[View]` section of the configuration: `CaptainView` (off: the telescope at once, as before),
+`CaptainFov`, `CaptainHeightM`, `CaptainTurnsWithShip`.
 
 ### Sea mortars and red-hot shot (0.5.0)
 - **Rounds**: `<prefix>_<shell|carcass>_<bore>in` (for example `gra_shell_13in`). The weapons list shows one entry per
@@ -344,7 +354,10 @@ The ammunition file is an ordinary projectile:
 - **Captor's colours.** Name the flag submodel `Flag1`. The captor's flag material is copied onto the prize.
 - **The magazine explosion.** It uses `[Particles] MagazineExplosionEffect=` of the unit ini (default: the game's
   ammunition-ship explosion).
-- **The telescope.** Add an optical view whose file name contains `spyglass` and point the unit's `[OpticalView]` to
+- **The captain's place.** For the ships of Hearts of Oak, its companions, *Amerigo Vespucci* and the triremes it is in the
+  plugin. On any other ship with a `[Sail]` section it is two metres before the submodel named `Crew_helm`, whose origin
+  must be on the deck at the wheel. A ship without that part goes straight to her optical views.
+- **The telescope.** It is shown on sailing ships only. Add an optical view whose file name contains `spyglass` and point the unit's `[OpticalView]` to
   it. With Broadside the view gets the telescope mask; without it, the periscope's round mask.
 
 ```ini
@@ -380,6 +393,8 @@ Ships without beam batteries are not touched.
 2. Subscribe to a ship mod that uses it, such as **Hearts of Oak**. **Boarding Parties** is optional.
 
 ## 5. Version history
+- **0.5.10** the captain's view: Z on a sailing ship shows the sea from the quarterdeck with the naked eye, and the wheel takes
+  up the telescope. The telescope is for sailing ships only.
 - **0.5.9** allied squadrons of several nations keep their own flags. The prize colours, meant for ships taken in a Task
   Force campaign, were also being hoisted in single missions: every ship of the player's side whose nation differed from
   the flagship's changed flag a few seconds after the start.

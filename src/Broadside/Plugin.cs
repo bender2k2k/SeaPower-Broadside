@@ -20,13 +20,15 @@ namespace Broadside
     {
         public const string Guid = "com.silvio.seapower.broadside";
         public const string Name = "Broadside";
-        public const string Version = "0.5.9";
+        public const string Version = "0.5.10";
         internal static ManualLogSource L;
         internal static Harmony H;
         internal static ConfigEntry<float> BattleRangeM, ApproachRangeM, AiSearchNm, DoubleShotM, ChainShotM, ChainRigFactor, ChainChance, FireChance, StrikeThreshold, MagazineFireMinutes, MagazineChance, GrapeMen, GrapeShotM, GrapeChance, SternRakeFactor, BowRakeFactor, RakeArcDeg, RangeEstimateError, LayErrorDeg, TrainErrorDeg, VolleyGapS, MuzzleVelocityFactor, ReachFactor,
             MortarElevationDeg, MortarGravity, MortarMinRangeM, MortarRangeEstimate, MortarCorrection, MortarRerangeM, MortarRangeScatter, MortarTrainErrorDeg, MortarUnderWayFactor, MortarLeadError, MortarEarlyBurst, ShellMen, CarcassFireChance, HotShotFireChance;
         internal static ConfigEntry<bool> HistoricalBallistics, NoModernTowns, PrizeCourtOn, PrizeColours;
         internal static ConfigEntry<bool> Verbose, PenetrationOn;
+        internal static ConfigEntry<bool> CaptainViewOn, CaptainTurnsWithShip, KeyWatchOn;
+        internal static ConfigEntry<float> CaptainFov, CaptainHeightM;
         internal static ConfigEntry<string> TerrainSurvey;
         internal static ConfigEntry<float> PenetrationFactor, StuckHull, ThroughHull, GrapeHull, RocketFireChance, FireshipAiLightM;
         static string _logPath;
@@ -82,7 +84,12 @@ namespace Broadside
             PrizeCourtOn = Config.Bind("Campaign", "PrizeCourt", true, "Task Force Mode campaigns: an enemy ship marked to join the task force joins only if she was taken (struck or carried by boarding); a ship of the player's taken by the enemy is lost.");
             PrizeColours = Config.Bind("Campaign", "PrizeColours", true, "A prize kept in the task force flies the colours of her new owner (those of most of the player's ships) in the next missions.");
             NoModernTowns = Config.Bind("Scenery", "NoModernTowns", true, "In a mission with sailing ships, the game's modern towns grown from the terrain (city autogen) are hidden: no blocks of flats in 1759.");
+            CaptainViewOn = Config.Bind("View", "CaptainView", true, "Optical view key (Z) on a sailing ship: first the captain's own eyes, standing on the quarterdeck, without any mask; the mouse wheel then takes up the telescope. Off: the telescope at once.");
+            CaptainFov = Config.Bind("View", "CaptainFov", 55f, "Field of view of the captain's eyes (vertical, degrees).");
+            CaptainHeightM = Config.Bind("View", "CaptainHeightM", 0f, "Raises (or lowers) the captain's eyes from their usual place (metres).");
+            CaptainTurnsWithShip = Config.Bind("View", "CaptainTurnsWithShip", true, "The captain's view turns with the ship, as for a man standing on her deck. Off: it keeps its compass bearing, as the telescope does.");
             Verbose = Config.Bind("Debug", "VerboseLog", true, "Writes the tactics of every ship to BepInEx/Broadside.log every 10 s.");
+            KeyWatchOn = Config.Bind("Debug", "KeyWatch", false, "Logs every press of the optical view key and of Esc, with the state of the game's key reader.");
             TerrainSurvey = Config.Bind("Debug", "TerrainSurvey", "", "For mission makers: \"lat,lon,halfSideNm,stepArcSec;...\" - 15 s into a mission the terrain heights the game uses there are written to BepInEx/terrain_<lat>_<lon>.csv (metres, rows north to south). Empty: off.");
             _logPath = Path.Combine(Paths.BepInExRootPath, "Broadside.log");
             try { File.WriteAllText(_logPath, $"{Name} {Version} {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { }
@@ -90,6 +97,8 @@ namespace Broadside
             Patches.Install(H);
             Weapons.Install(H);
             Spyglass.Install(H);
+            CaptainView.Install(H);
+            KeyWatch.Install(H);
             Gunnery.Install(H);
             Mortar.Install(H);
             CloseAction.Install(H);
